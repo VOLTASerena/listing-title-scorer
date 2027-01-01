@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Listing Title Scorer — Score Your Amazon / Etsy / eBay / Shopify Title | Miracle Tools</title><link rel="canonical" href="https://miracletools.studio/free/listing-title-scorer/">
+<meta name="description" content="Free listing title scorer for small sellers: paste your Amazon, Etsy, eBay or Shopify title and get a 0–100 score on length, keyword placement in the first 80 characters, ALL CAPS, repeated words, symbol stuffing, missing specs and brand position — plus a rewrite framework. No signup, runs in your browser.">
+<meta property="og:title" content="Free Listing Title Scorer — is your title working, or just long?">
+<meta property="og:description" content="Paste a title, pick a platform, get a 0–100 score, every problem itemised, and a rewrite framework. The title slice of the DIY listing toolkit, free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miracletools.studio/free/listing-title-scorer/">
+<meta property="og:image" content="https://miracletools.studio/sourcing/img/shipping.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Listing Title Scorer","url":"https://miracletools.studio/free/listing-title-scorer/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Miracle Tools"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long should a product listing title be?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform. Etsy and eBay cap titles at 140 characters, so a working range is roughly 80–140 on Etsy and 70–140 on eBay. Amazon limits vary by category; 90–180 characters covers most small-seller listings without stuffing. Shopify has no hard marketplace cap, but titles double as page headings and search snippets, so 50–90 readable characters usually beats a keyword wall. In every case the first 80 characters matter most, because that is what survives truncation on a phone."}},{"@type":"Question","name":"Where should the main keyword go in a listing title?","acceptedAnswer":{"@type":"Answer","text":"Inside the first 80 characters, ideally in the first few words after any brand prefix your platform expects. Buyers scan truncated titles in search results; if the words they typed are not visible, your listing looks like the wrong result even when it is the right product."}},{"@type":"Question","name":"Does keyword stuffing or ALL CAPS help a title rank?","acceptedAnswer":{"@type":"Answer","text":"No. Repeated keywords, ALL CAPS blocks and symbol stuffing make titles harder to read, can trigger marketplace suppression or edits, and signal low quality to buyers. One clear main keyword, the deciding spec, and a use case outperform a stuffed title that nobody trusts enough to click."}},{"@type":"Question","name":"Will a better title guarantee sales?","acceptedAnswer":{"@type":"Answer","text":"No. Title quality affects whether the right buyers click and understand the offer; price, main image, reviews, delivery speed and traffic still decide the order. This scorer fixes the part you fully control; the DIY toolkit scorecard extends the same check to images, bullets, price and competitors."}}]}</script>
+<style>body{font-family:-apple-system,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;max-width:720px;margin:56px auto;padding:0 24px 72px;line-height:1.7;color:#141413;background:#FAF9F5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}h1{font-family:Georgia,'Times New Roman','Songti SC',serif;font-weight:500;font-size:clamp(28px,4.4vw,38px);line-height:1.22;text-wrap:balance}h2{font-family:Georgia,'Times New Roman','Songti SC',serif;font-weight:500;font-size:22px;margin:36px 0 6px}a{color:#141413;text-underline-offset:3px}a:hover{text-decoration-color:#D97757}button{margin-top:26px;padding:14px 30px;border:1px solid #141413;border-radius:999px;background:#141413;color:#FAF9F5;font-size:16px;font-weight:600;cursor:pointer}button:hover{background:#2B2B29}button:active{transform:scale(.98)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#F0EEE6;padding:24px;border-radius:18px;line-height:1.65}.big{font-size:20px}.big b{color:#D97757}label{display:block;font-weight:600;font-size:14px;margin:20px 0 6px}textarea,input,select{box-sizing:border-box;width:100%;max-width:100%;padding:12px 14px;border:1px solid rgba(20,20,19,.35);border-radius:12px;background:#fff;color:#141413;font:inherit;font-size:15px}textarea{min-height:84px;resize:vertical}.hint{color:#6B6B66;font-size:13px;margin:4px 0 0}</style><link rel="alternate" type="application/rss+xml" title="Miracle Tools — Free Tools & Updates" href="https://miracletools.studio/feed.xml">
+</head>
+<body><h1>Listing Title Scorer</h1>
+<p>Free title check for Amazon, Etsy, eBay and Shopify sellers. Paste your title, pick the platform, and get a 0–100 score with every problem itemised — length, keyword placement, ALL CAPS, repeated words, symbol stuffing, missing specs, brand position — plus a rewrite framework you can fill in. Add your main keyword and brand for the full check. No signup, nothing uploaded; the scoring runs in your browser.</p>
+
+<label for="title">Your listing title</label>
+<textarea id="title" placeholder="e.g. Insulated Stainless Steel Water Bottle 750ml Leakproof for Gym and Car Holder"></textarea>
+<p class="hint" id="count">0 characters</p>
+<label for="platform">Platform</label>
+<select id="platform"><option value="amazon">Amazon</option><option value="etsy">Etsy</option><option value="ebay">eBay</option><option value="shopify">Shopify</option></select>
+<label for="keyword">Main keyword buyers search (recommended)</label>
+<input id="keyword" placeholder="e.g. insulated water bottle">
+<label for="brand">Brand name (optional — leave blank if unbranded)</label>
+<input id="brand" placeholder="e.g. NorthPeak">
+<button onclick="score()">Score my title</button> <button onclick="example()">Try an example</button> <button onclick="navigator.clipboard.writeText(document.getElementById('out').textContent)">Copy result</button>
+<p class="big" id="summary">Your title score will appear here.</p>
+<pre id="out">Your itemised problems and rewrite framework will appear here.</pre>
+
+<h2>How to read your score</h2>
+<p><b>85–100:</b> the title is doing its job; your bottleneck is probably the main image, price or traffic. <b>65–84:</b> readable but leaking clicks — usually the keyword sits too deep, or the deciding spec is missing. <b>Below 65:</b> the title is working against you: stuffed, shouted, truncated in the wrong place, or silent on size and fit. Fix it before paying for traffic, because every ad click first has to survive this line of text.</p>
+
+<h2>The anatomy of a title that earns the click</h2>
+<p>Think of the title as four slots, in this order: <b>[main keyword] + [deciding spec: size / count / compatibility] + [material or use case] + [brand or variant]</b>. The keyword comes first because search results truncate — on a phone, roughly the first 80 characters are what a buyer actually reads, and if the words they typed are not in that window you look like the wrong result. The deciding spec comes second because it is the question that kills the click: what size, how many, does it fit mine. Material and use case third, because they justify the price. Brand placement is platform manners: on Amazon a brand prefix is conventional, while on Etsy and eBay leading with an unknown brand wastes the most valuable characters you own — put the keyword first and the brand later, or leave it to the shop name.</p>
+<p>Length is a range, not a race. Etsy and eBay cap titles at 140 characters; Amazon limits vary by category, and 90–180 characters covers most small-seller listings; Shopify titles double as page headings, so 50–90 readable characters usually beats a keyword wall. What never helps: ALL CAPS blocks, the same keyword three times, symbol confetti (★★★ BEST SALE!!! ★★★), and hype words with no spec attached. Marketplaces can suppress stuffed titles, and buyers read them as low quality before they read them as relevant.</p>
+
+<h2>Checking the whole listing, not just the title</h2>
+<p>This scorer checks rules. It cannot see your main image at thumbnail size, mine your competitors' reviews for the complaint your first bullet should answer, or judge whether your price is defensible against better-reviewed rivals — the toolkit scorecard below covers those checks in priority order. Self-check the rest first with the <a href="https://miracletools.studio/free/listing-audit-checker/">listing audit checker</a>. Importing the product from China? Check the supplier with the <a href="https://miracletools.studio/free/1688-supplier-red-flag-checker/">1688 red flag checker</a> and price it with the <a href="https://miracletools.studio/free/landed-cost-calculator/">landed cost calculator</a>. Self-service throughout: no done-for-you work is sold here.</p>
+<p><strong>Prefer the full checklists to run yourself?</strong> The <a href="https://www.creem.io/product/prod_15Mi5zzS6dndntJGvJhTpc">China Sourcing &amp; Listing Audit Toolkit ($24, instant download)</a> bundles the supplier verification checklist, copy-paste Chinese supplier scripts, the 15-item listing scorecard, title framework, sample/QC checklist and PI verification guide. Self-service; no done-for-you work included.</p>
+<p><strong>Share this tool, earn 40%.</strong> If someone buys the $27 Freelancer Kit, $19 Merge Kit or $24 Sourcing Toolkit through your link, you earn 40% with a 60-day cookie, tracked and paid through Creem. <a href="https://miracletools.studio/affiliates/">Join the affiliate program</a>.</p>
+<p><a href="https://miracletools.studio/free/">← All free tools</a> · <a href="https://miracletools.studio/sourcing/">Sourcing toolkit</a></p>
+<script>
+var PLATFORMS={
+amazon:{label:"Amazon",min:90,max:180,hard:200,note:"Amazon limits vary by category — check yours; 90–180 characters is the working range this scorer uses."},
+etsy:{label:"Etsy",min:80,max:140,hard:140,note:"Etsy caps titles at 140 characters."},
+ebay:{label:"eBay",min:70,max:140,hard:140,note:"eBay caps titles at 140 characters."},
+shopify:{label:"Shopify",min:50,max:90,hard:120,note:"Shopify has no hard cap, but the title is also your page heading and search snippet — shorter and readable wins."}
+};
+var ACRONYMS=["LED","USB","PVC","ABS","XL","XXL","UV","DIY","BPA","FDA","GPS","HD","4K","IPX7","IPX8"];
+var STOP=["the","and","for","with","your","you","are","this","that","from","into","per","set","new","best","top","high","quality","premium","sale","free","hot","2024","2025","2026","2027"];
+var titleEl=document.getElementById('title');
+titleEl.addEventListener('input',function(){document.getElementById('count').textContent=titleEl.value.trim().length+' characters';});
+function example(){
+titleEl.value="★★★ BEST SALE!!! Water Bottle Water Bottle Insulated Bottle for Men Women Kids Gym Sports Outdoor Travel Home Office School!!!";
+document.getElementById('keyword').value="insulated water bottle";
+document.getElementById('brand').value="";
+titleEl.dispatchEvent(new Event('input'));
+score();
+}
+function score(){
+var title=titleEl.value.trim();
+var p=PLATFORMS[document.getElementById('platform').value];
+var keyword=document.getElementById('keyword').value.trim();
+var brand=document.getElementById('brand').value.trim();
+var out=document.getElementById('out'),summary=document.getElementById('summary');
+if(title.length<10){summary.innerHTML='Paste a real title first — at least 10 characters.';out.textContent='Nothing scored yet.';return;}
+var rows=[],issues=[];
+function add(name,pts,max,note){rows.push([name,pts,max,note]);if(pts<max){issues.push([max-pts,name+': '+note]);}}
+/* Length /20 */
+var len=title.length,lenPts,lenNote;
+if(len>=p.min&&len<=p.max){lenPts=20;lenNote=len+' characters — inside the '+p.min+'–'+p.max+' working range for '+p.label+'.';}
+else if(len>p.hard){lenPts=Math.max(0,20-Math.ceil((len-p.hard)/10)*4);lenNote=len+' characters — over the '+p.hard+'-character guidance for '+p.label+'. Cut filler before the platform cuts you.';}
+else if(len>p.max){lenPts=14;lenNote=len+' characters — usable, but past the '+p.max+' sweet spot for '+p.label+'; the tail is probably filler.';}
+else{lenPts=Math.max(4,Math.round(20*len/p.min));lenNote=len+' characters — short for '+p.label+' (working range '+p.min+'–'+p.max+'). You have room for the spec and use case buyers scan for.';}
+add("Length",lenPts,20,lenNote);
+/* Keyword placement /20 */
+var kwPts,kwNote,lower=title.toLowerCase();
+if(!keyword){kwPts=10;kwNote='Not tested — add the main keyword buyers search to check its placement (scored neutral 10/20).';}
+else{var pos=lower.indexOf(keyword.toLowerCase());
+if(pos<0){kwPts=0;kwNote='"'+keyword+'" does not appear in the title at all. If buyers search it, you are invisible for it.';}
+else if(pos<=40){kwPts=20;kwNote='"'+keyword+'" starts at character '+(pos+1)+' — visible even after truncation. Good.';}
+else if(pos<80){kwPts=16;kwNote='"'+keyword+'" starts at character '+(pos+1)+' — inside the first 80, but earlier is safer on phones.';}
+else{kwPts=6;kwNote='"'+keyword+'" only starts at character '+(pos+1)+' — past the first 80 characters most buyers see. Move it to the front.';}}
+add("Keyword placement",kwPts,20,kwNote);
+/* ALL CAPS /10 */
+var words=title.split(/\s+/).filter(Boolean);
+var capsWords=words.filter(function(w){var s=w.replace(/[^A-Za-z]/g,'');return s.length>=3&&s===s.toUpperCase()&&ACRONYMS.indexOf(s)<0;});
+var letters=(title.match(/[A-Za-z]/g)||[]).length;
+var upper=(title.match(/[A-Z]/g)||[]).length;
+var capsPts,capsNote;
+if(letters&&upper/letters>0.5){capsPts=0;capsNote='Over half the title is uppercase. That reads as shouting and can trigger marketplace edits.';}
+else if(!capsWords.length){capsPts=10;capsNote='No ALL CAPS blocks (acronyms like LED/USB are fine).';}
+else{capsPts=Math.max(2,10-capsWords.length*2);capsNote=capsWords.length+' ALL CAPS word(s): '+capsWords.slice(0,5).join(', ')+'. Title Case reads as quality; caps reads as spam.';}
+add("ALL CAPS",capsPts,10,capsNote);
+/* Repeated words /15 */
+var counts={};
+words.forEach(function(w){var s=w.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length>=3&&STOP.indexOf(s)<0){counts[s]=(counts[s]||0)+1;}});
+var repeated=Object.keys(counts).filter(function(k){return counts[k]>=3;});
+var twice=Object.keys(counts).filter(function(k){return counts[k]===2;});
+var repPenalty=0;
+repeated.forEach(function(k){repPenalty+=(counts[k]-2)*4;});
+if(twice.length>4){repPenalty+=(twice.length-4)*2;}
+var repPts=Math.max(0,15-repPenalty);
+var repNote=repeated.length?('Repeated 3+ times: '+repeated.map(function(k){return k+' ×'+counts[k];}).join(', ')+'. Say it once, spend the characters on specs.'):'No keyword repeated 3+ times.';
+add("Repeated words",repPts,15,repNote);
+/* Symbols /10 */
+var hype=(title.match(/[!*#$%^~`★☆♥♦●■▲]/g)||[]).length;
+var seps=(title.match(/[|\/\\:;]/g)||[]).length;
+var symPenalty=Math.min(8,hype*2)+Math.max(0,seps-4);
+var symPts=Math.max(0,10-symPenalty);
+var symNote=(hype||seps>4)?(hype+' hype symbol(s) and '+seps+' separator(s). Symbols do not rank; they tax readability and trust.'):'Symbol use is restrained.';
+add("Symbols",symPts,10,symNote);
+/* Specs /15 */
+var specHits=[];
+var measure=title.match(/\d+(?:\.\d+)?\s?(?:cm|mm|inch|inches|in\b|ft|ml|l\b|oz|g\b|kg|lb|w\b|v\b|mah|pack|pcs|pieces|count|ct\b)/i);
+var qty=title.match(/(?:pack of|set of|box of)\s?\d+|\d+\s?(?:pack|pcs|pieces|count|ct)\b/i);
+var fit=title.match(/\b(?:for|fits|compatible with|suitable for)\b[^,|]{2,40}/i);
+var specPts=0,specMissing=[];
+if(measure){specPts+=5;specHits.push(measure[0]);}else{specMissing.push('a measurement (size / capacity / weight)');}
+if(qty){specPts+=5;specHits.push(qty[0]);}else{specMissing.push('quantity (pack of N / N pcs) — if it is a single unit, the measurement can cover this');}
+if(fit){specPts+=5;specHits.push(fit[0].trim());}else{specMissing.push('fit / use case ("for …", "fits …", "compatible with …")');}
+var specNote=specMissing.length?('Missing: '+specMissing.join('; ')+'. Buyers decide on specs, not adjectives.'):'Measurement, quantity and fit/use are all stated: '+specHits.join(' · ')+'.';
+add("Specs stated",specPts,15,specNote);
+/* Brand position /10 */
+var brandPts,brandNote;
+if(!brand){brandPts=10;brandNote='No brand entered — assumed unbranded, scored full. Add your brand to check its placement.';}
+else{var bpos=lower.indexOf(brand.toLowerCase());
+if(bpos<0){brandPts=8;brandNote='"'+brand+'" is not in the title. Fine on Etsy/eBay if the shop name carries it; on Amazon the brand usually belongs in the title.';}
+else if(document.getElementById('platform').value==='amazon'){
+if(bpos<=30){brandPts=10;brandNote='Brand up front, as Amazon shoppers expect.';}
+else if(bpos<80){brandPts=7;brandNote='Brand starts at character '+(bpos+1)+'; on Amazon it conventionally leads the title.';}
+else{brandPts=4;brandNote='Brand buried at character '+(bpos+1)+'. On Amazon, lead with it or drop it.';}}
+else{
+if(bpos===0){brandPts=5;brandNote='Title opens with an unknown brand, pushing the keyword out of the prime slot. Lead with the keyword on '+p.label+'; brand goes later.';}
+else if(bpos<120){brandPts=10;brandNote='Keyword first, brand after — right order for '+p.label+'.';}
+else{brandPts=7;brandNote='Brand is very late (character '+(bpos+1)+'); it will usually be truncated away.';}}}
+add("Brand position",brandPts,10,brandNote);
+var total=rows.reduce(function(a,r){return a+r[1];},0);
+var band=total>=85?'Title is doing its job — look at image, price and traffic next.':
+total>=65?'Readable but leaking clicks. Fix the top items below.':
+'The title is working against you. Rewrite before paying for traffic.';
+summary.innerHTML='Your '+p.label+' title score: <b>'+total+' / 100</b>. '+band;
+issues.sort(function(a,b){return b[0]-a[0];});
+var lines=['Listing title score ('+p.label+'): '+total+'/100 — '+len+' characters',p.note,'','Breakdown:'];
+rows.forEach(function(r){lines.push('- '+r[0]+': '+r[1]+'/'+r[2]+' — '+r[3]);});
+lines.push('','Fix in this order:');
+if(!issues.length){lines.push('Nothing flagged. Test the main image and price next.');}
+issues.forEach(function(f,i){lines.push((i+1)+'. (-'+f[0]+' pts) '+f[1]);});
+lines.push('','Rewrite framework — fill the slots, keep the keyword inside the first 80 characters:',
+'[Main keyword: '+(keyword||'the words buyers search')+'] + [deciding spec: '+(specHits.length?specHits.join(' / '):'size · count · compatibility')+'] + [material or use case] + ['+(brand?brand+' / variant':'brand or variant, if any')+']',
+'Example shape: "'+(brand&&document.getElementById('platform').value==='amazon'?brand+' ':'')+(keyword?keyword.replace(/\b\w/g,function(c){return c.toUpperCase();}):'Insulated Water Bottle')+' '+(measure?measure[0]:'750ml')+(qty?', '+qty[0]:'')+' — [material], [use case]'+(brand&&document.getElementById('platform').value!=='amazon'?', '+brand:'')+'"',
+'','Full listing scorecard — image, bullets, price, competitors (DIY toolkit, $24): https://miracletools.studio/sourcing/');
+out.textContent=lines.join('\n');
+}
+</script><p style="text-align:center;font-size:14px;margin:24px 16px">Found a bug or want a tool added? Email <a href="https://miracletools.studio/affiliates/"><span class="__cf_email__" data-cfemail="0f7c7a7f7f607d7b4f62667d6e6c636a7b6060637c217c7b7a6b6660">[email&#160;protected]</span></a> — user feedback decides what gets built next.</p>
+</body></html>
